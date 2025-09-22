@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher's Day Card</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      background: #fcefe6;
+      padding: 50px;
+    }
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 500px;
+      margin: 20px auto;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      display: none;
+    }
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #ff6f61;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #e85c4a;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Happy Teacher’s Day! SIR KO NA DABEST 🎉</h1>
+  <p>Click the button to open your special message. Galing sa paborito mong studyante HAHAHA</p>
+
+  <button onclick="showMessage('christian')">Sir Christian</button>
+
+  <div id="christian" class="card">
+    <h2>Sir Christian (DABEST)</h2>
+    <p><em>MY DABEST TEACHER.</em></p>
+    <p>Sir Christian, I am sincerely thankful that I had the chance to call you my teacher—an experience I will always value and remember.</p>
+    <p>This Teacher’s Day, I want to let you know how thankful I am that you became my teacher. It is a blessing and an honor I will always treasure, and I will never forget the privilege of being your student.</p>
+    <p>Thank you sir kasi lagi kang nandiyan, handang makinig sa mga kwento ko kahit walang kwenta HAHAHA, gaya nga sir ng sinabi ko nakasuporta lang ako lagi!🫡 dabest ka talaga!
+  </div>
+
+  <script>
+    function showMessage(id) {
+      document.querySelectorAll('.card').forEach(card => card.style.display = 'none');
+      document.getElementById(id).style.display = 'block';
+    }
+  </script>
+
+  <!-- Confetti Script -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    function showMessage(id) {
+      document.querySelectorAll('.card').forEach(card => {
+        card.classList.remove('show');
+        card.style.display = 'none';
+      });
+
+      let selected = document.getElementById(id);
+      selected.style.display = 'block';
+      setTimeout(() => selected.classList.add('show'), 10);
+
+      // trigger confetti 🎉
+      confetti({
+        particleCount: 150,
+        spread: 100,
+        origin: { y: 0.6 }
+      });
+    }
+   </script>
+      
+</body>
+</html>
